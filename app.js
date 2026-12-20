@@ -14,3 +14,7 @@ $("fetchBtn").addEventListener("click",fetchVideo);$("videoUrl").addEventListene
 $("downloadBtn").addEventListener("click",()=>{const blob=new Blob([state.transcript],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(state.videoId||"youtube")+"_transcript.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 $("copyTranscript").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.transcript);toast("Transcript copied.")}catch{toast("Clipboard access unavailable in this browser.")}});
 $("detailedBtn").addEventListener("click",()=>handoff(promptFor("detailed")));$("revisionBtn").addEventListener("click",()=>handoff(promptFor("revision")));$("quizBtn").addEventListener("click",()=>handoff(quizPrompt()));
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}
