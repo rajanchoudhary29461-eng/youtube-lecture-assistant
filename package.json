@@ -1,0 +1,14 @@
+{
+  "name": "youtube-lecture-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A YouTube transcript and study prompt assistant",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler preview"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
